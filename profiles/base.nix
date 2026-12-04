@@ -25,14 +25,12 @@ let
   inherit (config.boot.loader)
     grub
     limine
-    refind
     systemd-boot
     ;
 
   efi =
     (grub.enable && grub.efiSupport)
     || (limine.enable && limine.efiSupport)
-    || refind.enable
     || systemd-boot.enable;
 in
 
