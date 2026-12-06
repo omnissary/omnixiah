@@ -90,6 +90,8 @@ Create one commit per feature. Keep each commit focused on that feature and incl
 
 Use multiline commit messages: a concise imperative subject prefixed by the affected area in lowercase, a colon, and a space (for example, `topology: integrate nix-topology` or `overlays: apply Omnixiah before consumer overlays`), a blank line, and a body explaining what was changed and why. Use `nix:` for flake input updates. Do not add AI attribution, AI-generated notices, or AI co-author trailers to commit messages.
 
+For packaged software updates, set the package version to the new release or snapshot and use `<package>: <old version> -> <new version>` as the commit subject. This version transition is the exception to the imperative-subject rule. Explain source revision, hash, and other update details in the body when relevant.
+
 Stage changes by explicit path (`git add <path>...`, `git rm <path>...`). Never use `git add -A`, `git add .`, or `git commit -a`: the working tree holds untracked local notes that must not be committed. Check `git diff --cached --stat` before every commit.
 
 Pull requests should describe the changed profile or module, list commands run, and call out host assumptions such as KVM support.
