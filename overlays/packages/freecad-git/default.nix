@@ -17,7 +17,7 @@ let
     ladybug-radiance
     pysolar
   ];
-  snapshotVersion = "0-unstable-2026-10-24";
+  snapshotVersion = "0-unstable-2026-12-06";
 in
 {
   freecad-git = super.freecad.overrideAttrs (oldAttrs: {
@@ -27,8 +27,8 @@ in
       domain = "git.tatikoma.dev";
       owner = "corpix";
       repo = "freecad";
-      rev = "d148da350bd4c361f2117ccdc0a124625e57407d";
-      hash = "sha256-XPVlC2hsee16ftjS+maLoC20YgKzw0zDPYn0ZWjYuk8=";
+      rev = "6edc8c937fc0498d949bc2b9bc3e9ed25e0e51d7";
+      hash = "sha256-V4r1bDt5RqqOoovNNmNWWe3oWne6v4NpQJ50QoIXmJs=";
       fetchSubmodules = true;
     };
 
