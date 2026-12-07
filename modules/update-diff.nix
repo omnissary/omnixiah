@@ -29,9 +29,9 @@ in
       type = types.singleLineStr;
       default =
         if availableOn pkgs.stdenv.hostPlatform pkgs.dix then
-          "${getExe pkgs.dix} --force-correctness"
+          "${getExe pkgs.dix} diff"
         else
-          "${pkgs.nvd}/bin/nvd --nix-bin-dir=${config.nix.package}/bin diff";
+          "${getExe pkgs.nvd} --nix-bin-dir=${config.nix.package}/bin diff";
       defaultText = literalExpression ''"''${getExe pkgs.dix} --force-correctness"'';
       description = "Diff command.";
     };
