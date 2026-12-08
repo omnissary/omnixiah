@@ -10,6 +10,10 @@ final: _prev: {
       xclip,
     }:
 
+    let
+      inherit (lib) makeBinPath;
+    in
+
     stdenvNoCC.mkDerivation {
       name = "qrxclip";
       src = ./src;
@@ -22,7 +26,7 @@ final: _prev: {
 
         install -Dm755 "$src/qrxclip" "$out/bin/qrxclip"
         wrapProgram "$out/bin/qrxclip" --prefix PATH : ${
-          lib.makeBinPath [
+          makeBinPath [
             bash
             feh
             qrencode

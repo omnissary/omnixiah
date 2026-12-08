@@ -9,12 +9,13 @@ let
   inherit (lib)
     getExe
     literalExpression
+    meta
     mkEnableOption
     mkIf
     mkOption
     types
     ;
-  inherit (lib.meta) availableOn;
+  inherit (meta) availableOn;
 
   cfg = config.modules.update-diff;
 in

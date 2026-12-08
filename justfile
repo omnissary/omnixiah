@@ -32,6 +32,11 @@ run:
 
 lint:
   nix flake check {{nix_flags}} --show-trace
+  just lint-ast
+
+lint-ast:
+  ast-grep test --skip-snapshot-tests
+  ast-grep scan --error=unused-suppression --error=no-suppress-all
 
 test test="all":
   if [[ "{{test}}" == "all" ]]; then \

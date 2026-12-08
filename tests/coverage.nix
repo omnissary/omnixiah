@@ -5,7 +5,7 @@
 }:
 
 let
-  inherit (builtins) concatStringsSep filter;
+  inherit (builtins) attrNames concatStringsSep filter;
 
   covered = configuration: configuration ? omnixiah && configuration.omnixiah.base;
 
@@ -21,7 +21,7 @@ let
     "pkgs.omnixiah.runNixOSTest" = node;
   };
 
-  uncovered = filter (name: !covered entryPoints.${name}) (builtins.attrNames entryPoints);
+  uncovered = filter (name: !covered entryPoints.${name}) (attrNames entryPoints);
 in
 
 if uncovered == [ ] then

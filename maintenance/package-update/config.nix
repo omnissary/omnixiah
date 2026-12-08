@@ -1,5 +1,6 @@
 let
   inherit (builtins)
+    all
     isAttrs
     isList
     isString
@@ -11,7 +12,7 @@ let
 
   command =
     name: value:
-    if isList value && builtins.all isString value && value != [ ] then
+    if isList value && all isString value && value != [ ] then
       value
     else
       throw "package-update: ${name} must be a non-empty list of strings";

@@ -11,6 +11,10 @@ final: _prev: {
       stdenvNoCC,
     }:
 
+    let
+      inherit (lib) licenses makeBinPath platforms;
+    in
+
     stdenvNoCC.mkDerivation {
       pname = "nix-cage";
       version = "1.0.0-unstable-2026-10-26";
@@ -34,7 +38,7 @@ final: _prev: {
 
         install -Dm755 nix-cage "$out/bin/nix-cage"
           wrapProgram "$out/bin/nix-cage" --prefix PATH : ${
-            lib.makeBinPath [
+            makeBinPath [
               bubblewrap
               nix
             ]
@@ -57,8 +61,8 @@ final: _prev: {
         longDescription = ''
           Sandboxed environments with bwrap and nix-shell
         '';
-        license = lib.licenses.mit;
-        platforms = lib.platforms.linux;
+        license = licenses.mit;
+        platforms = platforms.linux;
       };
     }
   ) { };

@@ -1,0 +1,10 @@
+id: nix-no-parent-path
+language: Nix
+severity: error
+message: Name the tree through self instead of a parent-relative path.
+note: Take `self` and write `"${self}/nix/..."`. A module gets `self` from its importer.
+rule:
+  kind: path_expression
+  has:
+    kind: path_fragment
+    regex: (^|/)\.\./

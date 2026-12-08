@@ -1,4 +1,4 @@
-{ pkgs }:
+{ pkgs, self }:
 pkgs.runCommand "omnixiah-package-update-test"
   {
     nativeBuildInputs = [
@@ -11,7 +11,7 @@ pkgs.runCommand "omnixiah-package-update-test"
   ''
     export HOME="$TMPDIR/home"
     mkdir -p "$HOME"
-    cp -R ${../..} source
+    cp -R ${self + "/maintenance"} source
     chmod -R u+w source
     patchShebangs source
     source/package-update/tests/update.sh source/package-update/update

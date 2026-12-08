@@ -10,7 +10,12 @@ let
     intersectAttrs
     removeAttrs
     ;
-  inherit (lib) concatStringsSep mkDefault nixosSystem;
+  inherit (lib)
+    concatStringsSep
+    flakes
+    mkDefault
+    nixosSystem
+    ;
 
   flakeLib = import ./flakes.nix;
 
@@ -35,14 +40,14 @@ let
           ++ (args.extraModules or [ ]);
         }
       );
-    tests = import ../tests/metadata.nix;
+    tests = import (inputs.self + "/tests/metadata.nix");
   };
 
   collidingLibNames = attrNames (removeAttrs (intersectAttrs lib omnixiahLib) [ "nixosSystem" ]);
-  collidingFlakeNames = attrNames (intersectAttrs lib.flakes flakeLib);
+  collidingFlakeNames = attrNames (intersectAttrs flakes flakeLib);
 in
 if collidingLibNames == [ ] && collidingFlakeNames == [ ] then
-  lib // omnixiahLib // { flakes = lib.flakes // flakeLib; }
+  lib // omnixiahLib // { flakes = flakes // flakeLib; }
 else
   throw "Omnixiah lib collides with nixpkgs lib: ${
     concatStringsSep ", " (collidingLibNames ++ collidingFlakeNames)

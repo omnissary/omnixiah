@@ -6,6 +6,7 @@
 }:
 
 let
+  inherit (builtins) replaceStrings;
   inherit (lib)
     any
     elem
@@ -80,12 +81,13 @@ let
         postInstall = old.postInstall + ''
           mkdir -p $spirv2dxil
         '';
-        postFixup = builtins.replaceStrings [ " $opencl/lib/libRusticlOpenCL.so" ] [ "" ] old.postFixup;
+        postFixup = replaceStrings [ " $opencl/lib/libRusticlOpenCL.so" ] [ "" ] old.postFixup;
       });
 in
 
 {
   imports = [
+    # ast-grep-ignore: nix-no-parent-path, because the board family profile ships in the same tree
     ../.
     ./nand.nix
   ];

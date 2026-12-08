@@ -17,7 +17,7 @@ let
       system,
     }:
     let
-      moduleTests = import ../tests {
+      moduleTests = import (self + "/tests") {
         inherit
           inputs
           pkgs
@@ -38,13 +38,16 @@ in
     }:
     {
       checks = mkModuleChecks { inherit pkgs system; } // {
-        maintenance-build = import ../maintenance/build/tests { inherit pkgs; };
-        maintenance-fork-sync = import ../maintenance/fork-sync/tests { inherit pkgs; };
-        maintenance-package-update = import ../maintenance/package-update/tests { inherit pkgs; };
+        maintenance-build = import (self + "/maintenance/build/tests") { inherit pkgs self; };
+        maintenance-fork-sync = import (self + "/maintenance/fork-sync/tests") { inherit pkgs self; };
+        maintenance-package-update = import (self + "/maintenance/package-update/tests") {
+          inherit pkgs self;
+        };
       };
 
       devShells.default = pkgs.mkShellNoCC {
         packages = with pkgs; [
+          ast-grep
           git
           just
           jq

@@ -1,0 +1,14 @@
+id: nix-no-parent-path
+valid:
+  - |
+    {
+      x = import ./same.nix { };
+      y = import "${self}/nix/lib/x.nix" { };
+      z = "../written/in/a/string";
+    }
+invalid:
+  - "{ x = import ../lib/x.nix { }; }"
+  - "{ y = ../../top; }"
+  - "{ z = ../a + \"/b\"; }"
+  - "{ w = ./../sibling.nix; }"
+  - "{ v = dir/../up.nix; }"

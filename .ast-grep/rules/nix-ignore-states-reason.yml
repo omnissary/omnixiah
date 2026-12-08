@@ -1,0 +1,11 @@
+id: nix-ignore-states-reason
+language: Nix
+severity: error
+message: A suppression says why no other shape works.
+note: "Write `# ast-grep-ignore: <rule-id>, because <reason>`."
+rule:
+  all:
+    - kind: comment
+      regex: ^[^A-Za-z]*ast-grep-ignore
+    - not:
+        regex: ',?\s*because\s+\S'

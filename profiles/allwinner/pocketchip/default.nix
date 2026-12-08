@@ -10,6 +10,7 @@ let
 in
 
 {
+  # ast-grep-ignore: nix-no-parent-path, because the board family profile ships in the same tree
   imports = [ ../chip ];
 
   # NTC's 4.4 kernel triggered the TCA8418 interrupt on low level

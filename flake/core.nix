@@ -1,15 +1,16 @@
 {
   inputs,
   lib,
+  self,
   ...
 }:
 
 let
   inherit (lib) genAttrs;
 
-  defaultOverlay = import ../overlays { inherit inputs; };
-  profiles = import ../profiles { inherit inputs lib; };
-  extendedLib = import ../lib {
+  defaultOverlay = import (self + "/overlays") { inherit inputs; };
+  profiles = import (self + "/profiles") { inherit inputs lib; };
+  extendedLib = import (self + "/lib") {
     inherit inputs lib profiles;
   };
 
@@ -25,7 +26,7 @@ let
 in
 {
   flake = {
-    modules = import ../modules { inherit lib; };
+    modules = import (self + "/modules") { inherit lib; };
     overlays = {
       default = defaultOverlay;
       omnixiah = defaultOverlay;

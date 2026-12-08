@@ -11,7 +11,8 @@ _final: prev: {
     }:
 
     let
-      inherit (lib.licenses) unfreeRedistributableFirmware;
+      inherit (lib) licenses;
+      inherit (licenses) unfreeRedistributableFirmware;
 
       extraMeta = {
         platforms = [ "aarch64-linux" ];

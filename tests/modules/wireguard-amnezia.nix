@@ -3,6 +3,7 @@
 }:
 
 let
+  inherit (builtins) concatStringsSep toJSON;
   inherit (pkgs) wireguard-tools;
 
   settings = [
@@ -36,7 +37,7 @@ pkgs.omnixiah.runNixOSTest {
   testScript = ''
     import shlex
 
-    settings = ${builtins.toJSON (builtins.concatStringsSep " " settings)}
+    settings = ${toJSON (concatStringsSep " " settings)}
 
     start_all()
     alice.wait_for_unit("multi-user.target")

@@ -45,6 +45,13 @@ final: _prev: {
           };
       };
 
+      inherit (lib)
+        licenses
+        maintainers
+        optionals
+        platforms
+        ;
+
       shxparser = buildPythonPackage rec {
         pname = "shxparser";
         version = "0.0.2";
@@ -92,11 +99,11 @@ final: _prev: {
         tkinter-gl
       ]
       # upstream skips opencv on 32-bit arm; both are optional imports
-      ++ lib.optionals (!stdenv.hostPlatform.isAarch32) [
+      ++ optionals (!stdenv.hostPlatform.isAarch32) [
         opencv-python
         scipy
       ];
-      pythonRemoveDeps = lib.optionals stdenv.hostPlatform.isAarch32 [ "opencv-python" ];
+      pythonRemoveDeps = optionals stdenv.hostPlatform.isAarch32 [ "opencv-python" ];
 
       passthru.updateScript = nix-update-script {
         extraArgs = [
@@ -109,9 +116,9 @@ final: _prev: {
       meta = {
         description = "GRBL CNC command sender, autoleveler and g-code editor";
         homepage = "https://github.com/eraserhd/bCNC-nix";
-        license = lib.licenses.publicDomain;
-        platforms = lib.platforms.all;
-        maintainers = [ lib.maintainers.eraserhd ];
+        license = licenses.publicDomain;
+        platforms = platforms.all;
+        maintainers = [ maintainers.eraserhd ];
       };
     }
   ) { };

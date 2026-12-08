@@ -1,0 +1,16 @@
+id: nix-ignore-states-reason
+valid:
+  - "# ast-grep-ignore: nix-prefer-inherit, because the fixture must select builtins literally"
+  - "# ast-grep-ignore: nix-prefer-inherit,because the comma is all it has"
+  - "# prose that mentions ast-grep-ignore is not a directive"
+  - "# AST-GREP-IGNORE: nix-prefer-inherit"
+invalid:
+  - "# ast-grep-ignore: nix-prefer-inherit"
+  - "## ast-grep-ignore: nix-prefer-inherit"
+  - "#- ast-grep-ignore: nix-prefer-inherit"
+  - "#:= ast-grep-ignore: nix-prefer-inherit"
+  - "#_ ast-grep-ignore: nix-prefer-inherit"
+  - "#123 ast-grep-ignore: nix-prefer-inherit"
+  - "/* ast-grep-ignore: nix-prefer-inherit */"
+  - "# ast-grep-ignore"
+  - "# ast-grep-ignore: nix-prefer-inherit, because"

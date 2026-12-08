@@ -1,4 +1,4 @@
-{ pkgs }:
+{ pkgs, self }:
 pkgs.runCommand "omnixiah-fork-sync-test"
   {
     nativeBuildInputs = [
@@ -10,7 +10,7 @@ pkgs.runCommand "omnixiah-fork-sync-test"
     ];
   }
   ''
-    cp -R ${../..} source
+    cp -R ${self + "/maintenance"} source
     chmod -R u+w source
     patchShebangs source
     source/fork-sync/tests/sync.sh source/fork-sync/sync

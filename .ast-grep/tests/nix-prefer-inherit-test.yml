@@ -1,0 +1,25 @@
+id: nix-prefer-inherit
+valid:
+  - |
+    let
+      inherit (lib) mkIf;
+      inherit (builtins) attrNames;
+    in
+    mkIf (attrNames { } == [ ]) { }
+  - |
+    {
+      x = pkgs.lib.version;
+      y = self.inputs.omnixiah.lib.nixosSystem;
+      z = "lib.foo builtins.bar ${pkgs.lib.version}";
+    }
+invalid:
+  - |
+    let
+      inherit (lib) mkOption;
+    in
+    lib.mkIf true { }
+  - "{ x = builtins.attrNames { }; }"
+  - "{ y = builtins.strings.length [ ]; }"
+  - "{ z = \"text ${lib.id 1}\"; }"
+  - "{ w = (lib).mkIf true { }; }"
+  - "{ v = ((builtins)).toString 1; }"

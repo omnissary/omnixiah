@@ -6,7 +6,6 @@
 }:
 
 let
-  inherit (builtins) attrValues;
   inherit (lib)
     mkDefault
     mkOption
@@ -29,14 +28,10 @@ let
     ;
 
   efi =
-    (grub.enable && grub.efiSupport)
-    || (limine.enable && limine.efiSupport)
-    || systemd-boot.enable;
+    (grub.enable && grub.efiSupport) || (limine.enable && limine.efiSupport) || systemd-boot.enable;
 in
 
 {
-  imports = attrValues (import ../modules { inherit lib; });
-
   options.omnixiah.base = mkOption {
     type = types.bool;
     readOnly = true;

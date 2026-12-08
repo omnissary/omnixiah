@@ -4,7 +4,7 @@
 }:
 
 let
-  inherit (builtins) toJSON;
+  inherit (builtins) attrValues toJSON;
   inherit (lib)
     concatMapStringsSep
     defaultTo
@@ -13,7 +13,7 @@ let
     mkDefault
     nameValuePair
     ;
-  inherit (import ../lib/flakes.nix) inputSources;
+  inherit (import (inputs.self + "/lib/flakes.nix")) inputSources;
 in
 {
   base =
@@ -40,7 +40,8 @@ in
         inputs.nix-topology.nixosModules.default
         inputs.sops.nixosModules.default
         ./base.nix
-      ];
+      ]
+      ++ attrValues (import (inputs.self + "/modules") { inherit lib; });
       nixpkgs = {
         config.allowUnfree = mkDefault true;
         overlays = mkBefore (map (entry: entry.flake.overlays.${entry.name}) cfg.overlays);

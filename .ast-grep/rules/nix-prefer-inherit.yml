@@ -1,0 +1,17 @@
+id: nix-prefer-inherit
+language: Nix
+severity: error
+message: Inherit the symbol from lib or builtins instead of selecting it inline.
+note: "Scope it once, where the file binds its other helpers: `inherit (lib) ...`, `inherit (builtins) ...`."
+rule:
+  kind: select_expression
+  has:
+    field: expression
+    any:
+      - kind: variable_expression
+        regex: ^(lib|builtins)$
+      - kind: parenthesized_expression
+        has:
+          stopBy: end
+          kind: variable_expression
+          regex: ^(lib|builtins)$

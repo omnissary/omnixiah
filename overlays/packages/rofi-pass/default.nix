@@ -24,7 +24,17 @@ final: _prev: {
       backend ? "x11",
     }:
 
-    assert lib.assertOneOf "backend" backend [
+    let
+      inherit (lib)
+        assertOneOf
+        licenses
+        makeBinPath
+        optionals
+        platforms
+        ;
+    in
+
+    assert assertOneOf "backend" backend [
       "x11"
       "wayland"
     ];
@@ -55,7 +65,7 @@ final: _prev: {
         runHook postInstall
       '';
 
-      wrapperPath = lib.makeBinPath (
+      wrapperPath = makeBinPath (
         [
           coreutils
           findutils
@@ -67,12 +77,12 @@ final: _prev: {
           rofi
           util-linuxMinimal
         ]
-        ++ lib.optionals (backend == "x11") [
+        ++ optionals (backend == "x11") [
           (pass.withExtensions (ext: [ ext.pass-otp ]))
           xclip
           xdotool
         ]
-        ++ lib.optionals (backend == "wayland") [
+        ++ optionals (backend == "wayland") [
           (pass-wayland.withExtensions (ext: [ ext.pass-otp ]))
           wl-clipboard
           wtype
@@ -100,8 +110,8 @@ final: _prev: {
         description = "Script to make rofi work with password-store";
         mainProgram = "rofi-pass";
         homepage = "https://git.tatikoma.dev/corpix/rofi-pass";
-        license = lib.licenses.gpl3;
-        platforms = lib.platforms.linux;
+        license = licenses.gpl3;
+        platforms = platforms.linux;
         maintainers = [ ];
       };
     }
