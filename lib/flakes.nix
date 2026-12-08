@@ -1,16 +1,20 @@
 let
-  inherit (builtins) attrValues genericClosure;
-
-  inputNode = flake: {
-    key = flake.outPath;
-    inherit flake;
-  };
+  inherit (builtins)
+    attrValues
+    fetchTree
+    filter
+    fromJSON
+    pathExists
+    readFile
+    ;
 in
 {
   inputSources =
     flake:
-    map (node: node.flake.outPath) (genericClosure {
-      startSet = [ (inputNode flake) ];
-      operator = node: map inputNode (attrValues (node.flake.inputs or { }));
-    });
+    let
+      lockFile = flake.outPath + "/flake.lock";
+      nodes = if pathExists lockFile then (fromJSON (readFile lockFile)).nodes or { } else { };
+      trees = filter (node: node ? locked && node.locked.type != "path") (attrValues nodes);
+    in
+    [ flake.outPath ] ++ map (node: (fetchTree (removeAttrs node.locked [ "dir" ])).outPath) trees;
 }

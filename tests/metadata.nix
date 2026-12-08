@@ -8,6 +8,9 @@
   dns = {
     description = "DNS library export evaluation test";
   };
+  sources = {
+    description = "Input source retention covers every lock node";
+  };
   base = {
     description = "Base module defaults NixOS VM test";
   };

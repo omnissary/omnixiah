@@ -15,6 +15,9 @@
   dns = import ./lib/dns.nix {
     inherit pkgs self;
   };
+  sources = import ./lib/sources.nix {
+    inherit pkgs self;
+  };
   base = import ./modules/base.nix {
     inherit pkgs;
   };
