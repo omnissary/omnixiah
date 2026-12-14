@@ -35,7 +35,7 @@ Any other evaluation -- a raw `import "${pkgs.path}/nixos"`, a `containers.<name
 
 Use neighboring repositories as context only: `../infra/flake.nix` supplies the corpix `nixpkgs` input, `../microvm` is the MicroVM implementation, and `../nixpkgs` is useful for source inspection. Flake inputs must use remote URLs so CI does not depend on local paths.
 
-Offline evaluation must work on installed systems. Flake input sources are part of the system configuration and must survive garbage collection. Omnixiah's base profile retains its own input graph. Consumers pass `rootFlake = self` to `lib.nixosSystem`, which retains their complete input graph and exposes it at `/etc/omnixiah/system`.
+Offline evaluation must work on installed systems. Flake input sources are part of the system configuration and must survive garbage collection. The base profile defaults to Omnixiah's own flake. Consumers pass `rootFlake = self` to `lib.nixosSystem` so source retention walks the consumer's lock graph using the inputs resolved for that same flake. Omnixiah exposes the selected root flake at `/etc/omnixiah/system`.
 
 Omnixiah owns the installed system's legacy Nix paths. Keep `NIX_PATH` entries under `/etc/omnixiah` so their values stay stable across rebuilds. Consumers export overlays from their flakes and register them through `omnixiah.nix.overlays`, then add source aliases through `omnixiah.nix.sources`. The profile applies the same ordered overlays to the system package set and generates the legacy overlay file. Do not set a second `nixpkgs-overlays` entry or another `/etc` source tree in consumers.
 

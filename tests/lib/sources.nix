@@ -4,23 +4,31 @@
 }:
 
 let
-  inherit (builtins)
-    attrValues
-    elem
-    fetchTree
-    filter
-    fromJSON
-    readFile
-    removeAttrs
-    ;
-  lock = fromJSON (readFile (self.outPath + "/flake.lock"));
-  retained = self.lib.flakes.inputSources self;
-  expected = map (node: (fetchTree (removeAttrs node.locked [ "dir" ])).outPath) (
-    filter (node: node ? locked && node.locked.type != "path") (attrValues lock.nodes)
-  );
-  missing = filter (path: !elem path retained) expected;
+  inherit (self.lib.flakes) inputSources;
+  root = "${./sources}";
+  source = "/shared-source";
+  flake = {
+    outPath = root;
+    inputs = {
+      first = {
+        outPath = source + "/subdir";
+        sourceInfo.outPath = source;
+        inputs.leaf.sourceInfo.outPath = "/absolute-input";
+      };
+      second = {
+        outPath = source + "/subdir";
+        sourceInfo.outPath = source;
+        inputs.leaf.outPath = "/fallback-input";
+      };
+    };
+  };
 in
-if missing == [ ] then
-  pkgs.writeText "omnixiah-sources-lib" "OK"
-else
-  throw "Input sources miss lock nodes: ${toString (map baseNameOf missing)}"
+assert
+  inputSources flake == [
+    root
+    source
+    "/absolute-input"
+    source
+    "/fallback-input"
+  ];
+pkgs.writeText "omnixiah-sources-lib" "OK"

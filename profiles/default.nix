@@ -17,7 +17,12 @@ let
 in
 {
   base =
-    { config, pkgs, ... }:
+    {
+      config,
+      omnixiahRootFlake,
+      pkgs,
+      ...
+    }:
     let
       inherit (pkgs) writeText;
       cfg = config.omnixiah.nix;
@@ -61,7 +66,8 @@ in
           "omnixiah/nixpkgs".source = defaultTo pkgs.path config.nixpkgs.flake.source;
           "omnixiah/overlays.nix".source = overlaysFile;
         };
-      system.extraDependencies = inputSources inputs.self;
+      _module.args.omnixiahRootFlake = mkDefault inputs.self;
+      system.extraDependencies = inputSources omnixiahRootFlake;
     };
 
   allwinner = ./allwinner;

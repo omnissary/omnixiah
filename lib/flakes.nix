@@ -1,9 +1,9 @@
 let
   inherit (builtins)
-    attrValues
-    fetchTree
-    filter
+    attrNames
+    concatMap
     fromJSON
+    isList
     pathExists
     readFile
     ;
@@ -13,8 +13,23 @@ in
     flake:
     let
       lockFile = flake.outPath + "/flake.lock";
-      nodes = if pathExists lockFile then (fromJSON (readFile lockFile)).nodes or { } else { };
-      trees = filter (node: node ? locked && node.locked.type != "path") (attrValues nodes);
+      lock = fromJSON (readFile lockFile);
+      walk =
+        node: inputs:
+        let
+          edges = lock.nodes.${node}.inputs or { };
+        in
+        concatMap (
+          name:
+          let
+            edge = edges.${name};
+            input = inputs.${name};
+          in
+          if isList edge then
+            [ ]
+          else
+            [ "${input.sourceInfo.outPath or input.outPath}" ] ++ walk edge (input.inputs or { })
+        ) (attrNames edges);
     in
-    [ flake.outPath ] ++ map (node: (fetchTree (removeAttrs node.locked [ "dir" ])).outPath) trees;
+    [ flake.outPath ] ++ (if pathExists lockFile then walk lock.root (flake.inputs or { }) else [ ]);
 }

@@ -1,0 +1,31 @@
+{
+  "nodes": {
+    "absolute": {
+      "flake": false,
+      "locked": {
+        "type": "path",
+        "path": "/unused"
+      }
+    },
+    "fallback": {},
+    "first": {
+      "inputs": {
+        "leaf": "absolute"
+      }
+    },
+    "second": {
+      "inputs": {
+        "alias": ["first", "leaf"],
+        "leaf": "fallback"
+      }
+    },
+    "root": {
+      "inputs": {
+        "first": "first",
+        "second": "second"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
