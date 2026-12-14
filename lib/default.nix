@@ -34,7 +34,6 @@ let
             profiles.base
             {
               omnixiah.nix.sources.system = mkDefault rootFlake.outPath;
-              _module.args.omnixiahRootFlake = rootFlake;
             }
           ]
           ++ (args.extraModules or [ ]);

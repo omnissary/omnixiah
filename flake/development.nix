@@ -6,6 +6,8 @@
 }:
 
 let
+  inherit (builtins) concatStringsSep tail;
+  inherit (self.lib.flakes) inputSources;
   inherit (lib)
     mapAttrs'
     nameValuePair
@@ -46,6 +48,8 @@ in
       };
 
       devShells.default = pkgs.mkShellNoCC {
+        FLAKE_INPUTS = concatStringsSep " " (tail (inputSources self));
+
         packages = with pkgs; [
           ast-grep
           git

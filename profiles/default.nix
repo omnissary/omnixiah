@@ -13,16 +13,10 @@ let
     mkDefault
     nameValuePair
     ;
-  inherit (import (inputs.self + "/lib/flakes.nix")) inputSources;
 in
 {
   base =
-    {
-      config,
-      omnixiahRootFlake,
-      pkgs,
-      ...
-    }:
+    { config, pkgs, ... }:
     let
       inherit (pkgs) writeText;
       cfg = config.omnixiah.nix;
@@ -66,8 +60,6 @@ in
           "omnixiah/nixpkgs".source = defaultTo pkgs.path config.nixpkgs.flake.source;
           "omnixiah/overlays.nix".source = overlaysFile;
         };
-      _module.args.omnixiahRootFlake = mkDefault inputs.self;
-      system.extraDependencies = inputSources omnixiahRootFlake;
     };
 
   allwinner = ./allwinner;

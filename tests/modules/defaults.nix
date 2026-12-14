@@ -129,9 +129,6 @@ let
     ++ optionals (!(hasAttrByPath [ "omnixiah/overlays.nix" ] cfg.environment.etc)) [
       "Omnixiah legacy overlay file is missing"
     ]
-    ++ optionals (!(elem self.outPath cfg.system.extraDependencies)) [
-      "Omnixiah flake source is not retained"
-    ]
     ++ optionals (cfg.system.nixos.distroId != "omnixiah") [
       "distribution ID changed"
     ]
